@@ -42,39 +42,40 @@ $$A \rightarrow A ~ A ~ | ~ A ~ B ~ | ~ B ~ A ~ | ~ B ~ B
 ### CCG und RDG
 
 1. Betrachten Sie die CCG-Grammatik $G_5$, bestehend aus den
-  Regeln $>$, $<$, ${>}\mathbf{B}$, ${<}\mathbf{B}$ und
-  ${<}\mathbf{B}{\times}$ und dem folgenden Lexikon:
+   Regeln $>$, $<$, ${>}\mathbf{B}$, ${<}\mathbf{B}$ und
+   ${<}\mathbf{B}{\times}$ und dem folgenden Lexikon:
   
-  $$    a : A/A \qquad b : B \backslash B
-  \qquad c : B \backslash A \qquad d : A \qquad e : S \backslash B$$
+   $$    a : A/A \qquad b : B \backslash B
+   \qquad c : B \backslash A \qquad d : A \qquad e : S \backslash B$$
   
-  Das Startsymbol der Grammatik ist $S$. Geben Sie CCG-Ableitungen für
-  die Strings $acde$, $adce$ und $acabdbe$ an.
+   Das Startsymbol der Grammatik ist $S$. Geben Sie CCG-Ableitungen für
+   die Strings $acde$, $adce$ und $acabdbe$ an.
   
 2. Die folgende RDG-Grammatik $G_6$ (mit Startsymbol $S$) ist
-  ein Versuch, eine zu $G_5$ schwach äquivalente RDG-Grammatik anzugeben:
-  $$
-  \begin{array}{rcl}
+   ein Versuch, eine zu $G_5$ schwach äquivalente RDG-Grammatik anzugeben:
+   $$
+   \begin{array}{rcl}
     A &\rightarrow &\langle a, 01 \rangle(A)\\
     B &\rightarrow &\langle b, 10 \rangle(B)\\
     B &\rightarrow &\langle c, 10 \rangle(A)\\
     A &\rightarrow &\langle d, 0 \rangle\\
     S &\rightarrow &\langle e, 10 \rangle(B)
-  \end{array}$$
+   \end{array}$$
 
-  Die Idee ist, dass die Valenz- und Wortstellungsinformationen der
-  einzelnen lexikalischen Kategorien in den RDG-Regeln nachgebaut
-  worden sind: Der RDG-Lexikoneintrag für $e$ verlangt z.B. ein
-  Argument $B$ auf der linken Seite und gibt ein $S$ zurück, genau
-  wie es die Kategorie $S \backslash B$ in der CCG-Grammatik angibt.
+   Die Idee ist, dass die Valenz- und Wortstellungsinformationen der
+   einzelnen lexikalischen Kategorien in den RDG-Regeln nachgebaut
+   worden sind: Der RDG-Lexikoneintrag für $e$ verlangt z.B. ein
+   Argument $B$ auf der linken Seite und gibt ein $S$ zurück, genau
+   wie es die Kategorie $S \backslash B$ in der CCG-Grammatik angibt.
 
-  Überprüfen Sie, ob $G_5$ und $G_6$ wirklich die gleiche Sprache
-  beschreiben. Wenn nein, geben Sie einen String an, der in der einen,
-  aber nicht der anderen Sprache liegt.
+   Überprüfen Sie, ob $G_5$ und $G_6$ wirklich die gleiche Sprache
+   beschreiben. Wenn nein, geben Sie einen String an, der in der einen,
+   aber nicht der anderen Sprache liegt.
+
 3. Erklären Sie, woran es liegt, dass $G_5$ mehr Strings
-  beschreibt als $G_6$. Wie bringen Sie dieses Ergebnis mit der
-  Tatsache in Einklang, dass CCG und TAG schwach äquivalent sind und
-  jede TAG als RDG dargestellt werden kann?
+   beschreibt als $G_6$. Wie bringen Sie dieses Ergebnis mit der
+   Tatsache in Einklang, dass CCG und TAG schwach äquivalent sind und
+   jede TAG als RDG dargestellt werden kann?
 
 
 ### TAG und RDG
