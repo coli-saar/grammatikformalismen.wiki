@@ -56,9 +56,14 @@ $$
    die Strings $acde$, $adce$ und $acabdbe$ an.
   
 2. Die folgende RDG-Grammatik $G_6$ (mit Startsymbol $S$) ist
-   ein Versuch, eine zu $G_5$ schwach äquivalente RDG-Grammatik anzugeben:
+   ein Versuch, eine zu $G_5$ schwach äquivalente RDG-Grammatik anzugeben. 
+   Die Idee ist, dass die Valenz- und Wortstellungsinformationen der
+   einzelnen lexikalischen Kategorien in den RDG-Regeln nachgebaut
+   worden sind: Der RDG-Lexikoneintrag für $e$ verlangt z.B. ein
+   Argument $B$ auf der linken Seite und gibt ein $S$ zurück, genau
+   wie es die Kategorie $S \backslash B$ in der CCG-Grammatik angibt.
    
-   $$
+$$
    \begin{array}{rcl}
     A &\rightarrow &\langle a, 01 \rangle(A)\\
     B &\rightarrow &\langle b, 10 \rangle(B)\\
@@ -67,11 +72,6 @@ $$
     S &\rightarrow &\langle e, 10 \rangle(B)
    \end{array}$$
 
-   Die Idee ist, dass die Valenz- und Wortstellungsinformationen der
-   einzelnen lexikalischen Kategorien in den RDG-Regeln nachgebaut
-   worden sind: Der RDG-Lexikoneintrag für $e$ verlangt z.B. ein
-   Argument $B$ auf der linken Seite und gibt ein $S$ zurück, genau
-   wie es die Kategorie $S \backslash B$ in der CCG-Grammatik angibt.
 
 3. Überprüfen Sie, ob $G_5$ und $G_6$ wirklich die gleiche Sprache
    beschreiben. Wenn nein, geben Sie einen String an, der in der einen,
