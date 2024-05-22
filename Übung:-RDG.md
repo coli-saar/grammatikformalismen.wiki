@@ -30,7 +30,9 @@ $$A \rightarrow A ~ A ~ | ~ A ~ B ~ | ~ B ~ A ~ | ~ B ~ B
   auskommen. Achten Sie darauf, dass $L(G_3)$ auch Bäume enthält, die
   nicht in $L(G_2)$ sind.
 4. Geben Sie eine reguläre Baumgrammatik $G_4$ an mit $L(G_4)
-  = L(G_2) \cap L(G_3)$. *Hinweis:* Analog zur
+  = L(G_2) \cap L(G_3)$. 
+  
+  *Hinweis:* Analog zur
   Produktkonstruktion beim Schnitt von endlichen Automaten können Sie
   für die Nichtterminale von $G_4$ Paare von Nichtterminalen aus $G_2$
   und Nichtterminalen aus $G_3$ nehmen und dann die Regeln von $G_4$
@@ -42,6 +44,7 @@ $$A \rightarrow A ~ A ~ | ~ A ~ B ~ | ~ B ~ A ~ | ~ B ~ B
 1. Betrachten Sie die CCG-Grammatik $G_5$, bestehend aus den
   Regeln $>$, $<$, ${>}\mathbf{B}$, ${<}\mathbf{B}$ und
   ${<}\mathbf{B}{\times}$ und dem folgenden Lexikon:
+  
   $$    a : A/A \qquad b : B \backslash B
   \qquad c : B \backslash A \qquad d : A \qquad e : S \backslash B$$
   
