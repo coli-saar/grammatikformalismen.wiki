@@ -9,7 +9,7 @@ arbeiten. Details finden Sie im Alto-Wiki: [RTG](https://github.com/coli-saar/al
 Betrachten Sie die kontextfreie Grammatik $G_1$ mit den folgenden
 fünf Produktionsregeln und dem Startsymbol $A$:
 
-$$A \rightarrow A \; A \; | \; A \; B \;|\; B \; A \;|\; B \; B
+$$A \rightarrow A ~ A \; | \; A \; B \;|\; B \; A \;|\; B \; B
 \qquad B \rightarrow c$$
 
 1. Geben Sie eine RTG $G_2$ über der Signatur $\Sigma =
