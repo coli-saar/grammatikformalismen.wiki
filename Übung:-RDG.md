@@ -55,7 +55,7 @@ $$
 1. Geben Sie CCG-Ableitungen für
    die Strings $acde$, $adce$ und $acabdbe$ an.
   
-4. Die folgende RDG-Grammatik $G_6$ (mit Startsymbol $S$) ist
+2. Die folgende RDG-Grammatik $G_6$ (mit Startsymbol $S$) ist
    ein Versuch, eine zu $G_5$ schwach äquivalente RDG-Grammatik anzugeben:
    
 $$
@@ -73,11 +73,11 @@ $$
    Argument $B$ auf der linken Seite und gibt ein $S$ zurück, genau
    wie es die Kategorie $S \backslash B$ in der CCG-Grammatik angibt.
 
-2. Überprüfen Sie, ob $G_5$ und $G_6$ wirklich die gleiche Sprache
+3. Überprüfen Sie, ob $G_5$ und $G_6$ wirklich die gleiche Sprache
    beschreiben. Wenn nein, geben Sie einen String an, der in der einen,
    aber nicht der anderen Sprache liegt.
 
-3. Erklären Sie, woran es liegt, dass $G_5$ mehr Strings
+4. Erklären Sie, woran es liegt, dass $G_5$ mehr Strings
    beschreibt als $G_6$. Wie bringen Sie dieses Ergebnis mit der
    Tatsache in Einklang, dass CCG und TAG schwach äquivalent sind und
    jede TAG als RDG dargestellt werden kann?
