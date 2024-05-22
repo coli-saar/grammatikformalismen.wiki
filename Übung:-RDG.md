@@ -57,7 +57,8 @@ $$
   
 Die folgende RDG-Grammatik $G_6$ (mit Startsymbol $S$) ist
    ein Versuch, eine zu $G_5$ schwach äquivalente RDG-Grammatik anzugeben:
-   $$
+   
+$$
    \begin{array}{rcl}
     A &\rightarrow &\langle a, 01 \rangle(A)\\
     B &\rightarrow &\langle b, 10 \rangle(B)\\
