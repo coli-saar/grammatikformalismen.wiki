@@ -62,6 +62,10 @@ $$
    worden sind: Der RDG-Lexikoneintrag für $e$ verlangt z.B. ein
    Argument $B$ auf der linken Seite und gibt ein $S$ zurück, genau
    wie es die Kategorie $S \backslash B$ in der CCG-Grammatik angibt.
+
+   Überprüfen Sie, ob $G_5$ und $G_6$ wirklich die gleiche Sprache
+   beschreiben. Wenn nein, geben Sie einen String an, der in der einen,
+   aber nicht der anderen Sprache liegt.   
    
 $$
    \begin{array}{rcl}
@@ -73,11 +77,7 @@ $$
    \end{array}$$
 
 
-3. Überprüfen Sie, ob $G_5$ und $G_6$ wirklich die gleiche Sprache
-   beschreiben. Wenn nein, geben Sie einen String an, der in der einen,
-   aber nicht der anderen Sprache liegt.
-
-4. Erklären Sie, woran es liegt, dass $G_5$ mehr Strings
+3. Erklären Sie, woran es liegt, dass $G_5$ mehr Strings
    beschreibt als $G_6$. Wie bringen Sie dieses Ergebnis mit der
    Tatsache in Einklang, dass CCG und TAG schwach äquivalent sind und
    jede TAG als RDG dargestellt werden kann?
