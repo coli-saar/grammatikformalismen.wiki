@@ -55,7 +55,7 @@ $$
 1. Geben Sie CCG-Ableitungen für
    die Strings $acde$, $adce$ und $acabdbe$ an.
   
-2. Die folgende RDG-Grammatik $G_6$ (mit Startsymbol $S$) ist
+Die folgende RDG-Grammatik $G_6$ (mit Startsymbol $S$) ist
    ein Versuch, eine zu $G_5$ schwach äquivalente RDG-Grammatik anzugeben:
    $$
    \begin{array}{rcl}
@@ -72,7 +72,7 @@ $$
    Argument $B$ auf der linken Seite und gibt ein $S$ zurück, genau
    wie es die Kategorie $S \backslash B$ in der CCG-Grammatik angibt.
 
-   Überprüfen Sie, ob $G_5$ und $G_6$ wirklich die gleiche Sprache
+2. Überprüfen Sie, ob $G_5$ und $G_6$ wirklich die gleiche Sprache
    beschreiben. Wenn nein, geben Sie einen String an, der in der einen,
    aber nicht der anderen Sprache liegt.
 
