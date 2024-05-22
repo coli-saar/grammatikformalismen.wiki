@@ -30,13 +30,13 @@ $$A \rightarrow A ~ A ~ | ~ A ~ B ~ | ~ B ~ A ~ | ~ B ~ B
   auskommen. Achten Sie darauf, dass $L(G_3)$ auch Bäume enthält, die
   nicht in $L(G_2)$ sind.
 4. Geben Sie eine reguläre Baumgrammatik $G_4$ an mit $L(G_4)
-  = L(G_2) \cap L(G_3)$. 
+   = L(G_2) \cap L(G_3)$. 
   
-  *Hinweis:* Analog zur
-  Produktkonstruktion beim Schnitt von endlichen Automaten können Sie
-  für die Nichtterminale von $G_4$ Paare von Nichtterminalen aus $G_2$
-  und Nichtterminalen aus $G_3$ nehmen und dann die Regeln von $G_4$
-  aus Paaren von Regeln in $G_2$ und $G_3$ bauen.
+   *Hinweis:* Analog zur
+   Produktkonstruktion beim Schnitt von endlichen Automaten können Sie
+   für die Nichtterminale von $G_4$ Paare von Nichtterminalen aus $G_2$
+   und Nichtterminalen aus $G_3$ nehmen und dann die Regeln von $G_4$
+   aus Paaren von Regeln in $G_2$ und $G_3$ bauen.
 
 
 ### CCG und RDG
@@ -50,6 +50,7 @@ $$A \rightarrow A ~ A ~ | ~ A ~ B ~ | ~ B ~ A ~ | ~ B ~ B
   
   Das Startsymbol der Grammatik ist $S$. Geben Sie CCG-Ableitungen für
   die Strings $acde$, $adce$ und $acabdbe$ an.
+  
 2. Die folgende RDG-Grammatik $G_6$ (mit Startsymbol $S$) ist
   ein Versuch, eine zu $G_5$ schwach äquivalente RDG-Grammatik anzugeben:
   $$
