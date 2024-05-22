@@ -45,8 +45,10 @@ $$A \rightarrow A ~ A ~ | ~ A ~ B ~ | ~ B ~ A ~ | ~ B ~ B
    Regeln $>$, $<$, ${>}\mathbf{B}$, ${<}\mathbf{B}$ und
    ${<}\mathbf{B}{\times}$ und dem folgenden Lexikon:
   
-   $$    a : A/A \qquad b : B \backslash B
-   \qquad c : B \backslash A \qquad d : A \qquad e : S \backslash B$$
+   $$    
+   a : A/A \qquad b : B \backslash B
+   \qquad c : B \backslash A \qquad d : A \qquad e : S \backslash B
+   $$
   
    Das Startsymbol der Grammatik ist $S$. Geben Sie CCG-Ableitungen für
    die Strings $acde$, $adce$ und $acabdbe$ an.
