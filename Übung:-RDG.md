@@ -41,16 +41,18 @@ $$A \rightarrow A ~ A ~ | ~ A ~ B ~ | ~ B ~ A ~ | ~ B ~ B
 
 ### CCG und RDG
 
-1. Betrachten Sie die CCG-Grammatik $G_5$, bestehend aus den
-   Regeln $>$, $<$, ${>}\mathbf{B}$, ${<}\mathbf{B}$ und
-   ${<}\mathbf{B}{\times}$ und dem folgenden Lexikon:
+Betrachten Sie die CCG-Grammatik $G_5$, bestehend aus den
+Regeln $>$, $<$, ${>}\mathbf{B}$, ${<}\mathbf{B}$ und
+${<}\mathbf{B}{\times}$ und dem folgenden Lexikon:
    
-  $$    
+$$    
    a : A/A \qquad b : B \backslash B
    \qquad c : B \backslash A \qquad d : A \qquad e : S \backslash B
    $$
   
-   Das Startsymbol der Grammatik ist $S$. Geben Sie CCG-Ableitungen für
+   Das Startsymbol der Grammatik ist $S$. 
+   
+1. Geben Sie CCG-Ableitungen für
    die Strings $acde$, $adce$ und $acabdbe$ an.
   
 2. Die folgende RDG-Grammatik $G_6$ (mit Startsymbol $S$) ist
