@@ -13,7 +13,7 @@ $$A \rightarrow A ~ A ~ | ~ A ~ B ~ | ~ B ~ A ~ | ~ B ~ B
 \qquad B \rightarrow c$$
 
 1. Geben Sie eine RTG $G_2$ über der Signatur $\Sigma =
-  \{a|_2, f|_2, b|_1, c|_0\}$ an, deren Sprache genau die Parsebäume
+  \{ a|_2, f|_2, b|_1, c|_0 \}$ an, deren Sprache genau die Parsebäume
   von $G_1$ enthält. $a|_2 \in \Sigma$ bedeutet, dass das Symbol $a$
   in $\Sigma$ die Arit\"at 2 hat. (Ich schreibe der Klarheit halber
   die Knotenlabels im Parsebaum mit Kleinbuchstaben. Diese können Sie
