@@ -55,7 +55,7 @@ $$
 1. Geben Sie CCG-Ableitungen für
    die Strings $acde$, $adce$ und $acabdbe$ an.
   
-Die folgende RDG-Grammatik $G_6$ (mit Startsymbol $S$) ist
+4. Die folgende RDG-Grammatik $G_6$ (mit Startsymbol $S$) ist
    ein Versuch, eine zu $G_5$ schwach äquivalente RDG-Grammatik anzugeben:
    
 $$
