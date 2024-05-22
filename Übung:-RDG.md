@@ -13,12 +13,14 @@ $$A \rightarrow A ~ A ~ | ~ A ~ B ~ | ~ B ~ A ~ | ~ B ~ B
 \qquad B \rightarrow c$$
 
 1. Geben Sie eine RTG $G_2$ über der Signatur $\Sigma =
-  \\{ a|_2, f|_2, b|_1, c|_0 \\}$ an, deren Sprache genau die Parsebäume
-  von $G_1$ enthält. $a|_2 \in \Sigma$ bedeutet, dass das Symbol $a$
-  in $\Sigma$ die Arität 2 hat. (Ich schreibe der Klarheit halber
-  die Knotenlabels im Parsebaum mit Kleinbuchstaben. Diese können Sie
-  als Terminalsymbole in Ihrer RTG verwenden, so dass Sie für die
-  Nichtterminalsymbole weiterhin Großbuchstaben verwenden können.)
+   \\{ a|_2, f|_2, b|_1, c|_0 \\}$ an, deren Sprache genau die Parsebäume
+   von $G_1$ enthält. 
+  
+   *Hinweise zur Notation:* $a|_2 \in \Sigma$ bedeutet, dass das Symbol $a$
+   in $\Sigma$ die Arität 2 hat. Ich schreibe der Klarheit halber
+   die Knotenlabels im Parsebaum mit Kleinbuchstaben. Diese können Sie
+   als Terminalsymbole in Ihrer RTG verwenden, so dass Sie für die
+   Nichtterminalsymbole weiterhin Großbuchstaben verwenden können.
 2.  Wir nennen einen Baum *lokal rechtsgeklammert*, wenn
   jeder Knoten im Baum, der eine rechte Schwester hat, höchstens ein
   Kind hat. Geben Sie jeweils ein Beispiel für einen lokal
