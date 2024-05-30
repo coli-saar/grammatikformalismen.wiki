@@ -93,3 +93,5 @@ von TAG-Ableitungsbäumen in Dependenzbäume ist. Die Features, die Sie
 in der 1. Übung verwendet haben, können Sie für diese Aufgabe
 ignorieren.
 
+Falls Sie noch keine korrekte schweizerdeutsche Grammatik
+geschrieben haben sollten, können Sie meine Grammatik aus dem Moodle nehmen.
