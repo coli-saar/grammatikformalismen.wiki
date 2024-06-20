@@ -1,0 +1,70 @@
+### Übersicht
+
+In dieser Übung implementieren Sie einen graphbasierten neuronalen Dependenzparser im Stil von [Dozat & Manning 2016](https://arxiv.org/abs/1611.01734) und evaluieren ihn auf der Universal-Dependencies-Baumbank.
+
+Sie implementieren Ihren Parser in Python, mithilfe der [Pytorch](https://pytorch.org/)- und [Huggingface](https://huggingface.co/)-Bibliotheken. Den größten Teil des Codes habe ich schon für Sie geschrieben; Sie müssen jetzt noch ein vernünftiges Modell zum Bewerten der Kanten implementieren.
+
+Sie sollten damit rechnen, dass das Training Ihres Parsers ziemlich viel Zeit kostet. Wenn Sie keinen Zugang zu einem Computer mit einer schnellen Grafikkarte haben, können Sie auf einem Compute-Server der Fachrichtung oder auf [Google Colab](https://colab.research.google.com/) rechnen.
+
+### Installation
+
+Mit den folgenden Schritten installieren Sie die nötige Software für die Übung:
+
+1. Laden Sie [den Basis-Parser](https://github.com/coli-saar/grammatikformalismen/tree/main/graph-dependency-parser) aus dem Github-Repository herunter.
+2. Legen Sie sich am besten in Ihrer Python-Distribution (z.B. [Anaconda](https://docs.anaconda.com/miniconda/miniconda-install/)) ein [neues Environment](https://conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html) an. Ich empfehle Python 3.9 oder 3.10.
+3. Aktivieren Sie Ihr Environment und installieren Sie die aktuelle Version von [Pytorch](https://pytorch.org/). (Sie müssen auf der Webseite etwas nach unten scrollen.)
+4. Installieren Sie die restlichen Abhängigkeiten: `pip install -r requirements.txt`.
+5. Legen Sie sich auf [Weights & Biases](https://wandb.ai/) einen kostenlosen Account an und [loggen Sie sich ein](https://docs.wandb.ai/quickstart) (`wandb login`).
+6. Kopieren Sie die Datei `config-example.yml` nach `config.yml`.
+
+Sie müssten dann mit `python main.py` das Training des Basis-Parsers starten können, ohne Fehlermeldungen zu bekommen.
+
+Einige Anmerkungen dazu:
+
+- W&B ist ein kostenloses Standardwerkzeug, um den Fortschritt des Trainingsprozesses zu verfolgen. Sie können in Ihrem W&B-Dashboard alle Trainings-Runs anschauen, die Sie in diesem Projekt gemacht haben - egal, auf welchem Computer Sie trainiert haben.
+- Die meiste Arbeit passiert im Modul `min_train.py`. Diese Datei lädt die Trainings- und Testdaten von Huggingface herunter, kümmert sich ums Preprocessing, führt das Training durch und evaluiert das Modell nach jeder Epoche. Ich möchte in diesem Sonderfall gerne sicherstellen, dass mein Code nicht weitergegeben wird, und habe ihn deshalb [obfuskiert](https://de.wikipedia.org/wiki/Obfuskation_(Software)).
+- In der Konfigurationsdatei `config.yml` können Sie eine ganze Reihe von Projektparametern setzen, z.B. den Namen Ihres W&B-Projekts (`wandb_project`) und Ihrer aktuellen Modellarchitektur, um auf W&B Ihre verschiedenen Modellversionen auseinanderhalten zu können (`architecture`) sowie eine Reihe von Hyperparametern (`batchsize`, `epochs`, `learning_rate`, `dropout`, `transformer_activation`, `betas`).
+- Wenn Sie auf einem Server mit mehreren GPUs rechnen, können Sie mit dem Eintrag `cuda_device: "0"` die GPU auswählen; ersetzen Sie dabei die 0 mit der Nummer der GPU.
+- Wenn Sie `main.py` nicht fehlerfrei laufen lassen können, aber vorher alles korrekt installiert haben, melden Sie sich bitte umgehend auf Moodle, damit wir Ihnen helfen können.
+
+### Der vorimplementierte Parser
+
+Die vorimplementierte Version des Parsers lädt die [Universal-Dependencies](https://universaldependencies.org/)-Baumbank [en_ewt](https://universaldependencies.org/treebanks/en_ewt/index.html) von Huggingface herunter. Der Parser wird auf den Trainingsdaten trainiert und auf den Development-Daten evaluiert. Wenn Sie möchten, können Sie zusätzlich zu en_ewt auch andere UD-Baumbanken ausprobieren; Sie sollten sich aber auf Sprachen beschränken, die von [XLM-RoBERTa](https://arxiv.org/abs/1911.02116) unterstützt werden.
+
+Bei der Evaluation werden zwei Werte gemessen, die Sie auch in den Kurven auf W&B wiederfinden:
+
+- Die _root accuracy_ ist der Anteil der Knoten, für die das Parsingmodell dem richtigen Vaterknoten die höchste Wahrscheinlichkeit zugewiesen hat. An diesem Punkt hat der Parser noch nicht versucht, einen kompletten Baum zu berechnen; die Evaluation schaut sich für jeden Knoten nur die Scores für alle möglichen Väter an und überprüft, ob der richtige Vaterknoten den höchsten Score bekommen hat.
+- Für den _unlabeled attachment score (UAS)_ berechnet der Parser den Dependenzbaum mit dem höchsten Gewicht (wie in der Vorlesung diskutiert) und berechnet den Anteil aller Knoten, die den richtigen Vater bekommen haben. UAS wird typischerweise etwas höher sein als Root Accuracy, weil der Chu-Liu-Edmonds-Algorithmus Querbezüge zwischen den verschiedenen Vater-Entscheidungen herstellt.
+
+Das vorimplementierte Parsingmodell finden Sie in der Klasse `MlpParsingModel` in `simplemodel.py`. Es erhält als Input einen Tensor *x*, der für jedes Token in jedem Satz des aktuellen Batch einen Vektor enthält: nämlich ein kontextualisiertes Word-Embedding für das Token, das von XLM-RoBERTa berechnet wurde. Wenn _bs_ die Batchsize ist und _seqlen_ die maximale Länge eines Satzes im aktuellen Batch, dann hat *x* die Form (bs, seqlen, 768), da RoBERTa 768-dimensionale Vektoren als Embeddings ausgibt.
+
+Das Modell wendet dann auf jedes Token ein [MLP](https://en.wikipedia.org/wiki/Multilayer_perceptron) an, das die RoBERTa-Embeddings auf die Dimension `mlp_dim` herunterprojiziert, die Sie als Parameter angeben können (Default 500). Schließlich werden die Projektionen von je zwei Tokens multipliziert und ergeben für jedes Tokenpaar einen numerischen Score. Diese letzte Multiplikation führt das Beispielprogramm effizient mit der Funktion [einsum](https://rockt.github.io/2018/04/30/einsum) durch. Das Modell gibt einen Tensor der Form (bs, seqlen, seqlen) zurück; der Eintrag `scores[b,i,k]` repräsentiert den Score der Kante von i nach k für den b-ten Satz im aktuellen Batch.
+
+
+### Dozat & Manning für Batchsize 1
+
+Das einfache Modell kommt auf einen UAS von ca. 84, was nicht ganz schlecht ist, aber Sie können ihn verbessern. Dazu ersetzen Sie meine Klasse `MlpParsingModel` durch Ihre eigene Klasse und verwenden diese in `main.py`. Implementieren Sie in Ihrer Klasse das Kantenscoring-Modell von Dozat & Manning; [Dozats Kommentare zu den Gutachten](https://openreview.net/forum?id=Hk95PK9le&noteId=H1ktB1bXg) zum Paper enthalten nützliche Klärungen.
+
+Achten Sie darauf, dass die `forward`-Methode Ihrer Klasse zwei Tensoren als Eingabe nimmt, nämlich `x` von der Form (bs, seqlen) und `attention_mask` von der Form (bs, seqlen). Beide Eingaben werden von meinen obfuskierten train-Skript aus den Trainings- bzw. Development-Daten erzeugt. Ihre Methode muss einen Tensor von der Form (bs, seqlen, seqlen) zurückgeben, der die paarweisen Scores enthält. Die Assertions über die Tensor-Shapes aus meinem Beispielcode werden Ihnen helfen, Probleme mit Shapes frühzeitig zu erkennen und zuzuordnen.
+
+Implementieren Sie das Modell von D&M zunächst für Batchsize 1. Sie müssen dafür die Batchsize in config.yml auf 1 setzen. Dies erlaubt Ihnen, sich auf die grundlegende Logik des Modells zu konzentrieren, ohne immer die Batch-Dimension mitdenken zu müssen.
+
+
+### Dozat & Manning für höhere Batchsizes
+
+Sie werden sehen, dass Ihr Programm zwar funktioniert, aber sehr langsam lernt. Erweitern Sie es daher auf höhere Batchsizes. Aus Effizienzgründen lohnt es sich, wenn Sie die Matrixmultiplikationen für alle Elemente im Batch gleichzeitig durchführen. Sie können dafür die Funktionen matmul und [einsum](https://rockt.github.io/2018/04/30/einsum) genauer anschauen; ggf. brauchen Sie hier und da [transpose](https://pytorch.org/docs/stable/generated/torch.transpose.html) oder [view](https://pytorch.org/docs/stable/generated/torch.Tensor.view.html).
+
+
+### Evaluation und Erweiterungen
+
+Evaluieren Sie jede Variante Ihres Modells und geben Sie Screenshots der Lernkurven auf W&B zum Originalmodell und Ihrer D&M-Implementierung ab. 
+
+Wenn Sie noch etwas Zeit und Lust haben, können Sie das Modell noch verfeinern und erweitern. Hier sind ein paar Ideen:
+
+- Komplexeres Modell für die Kantenscores, z.B. mit tieferen MLPs oder noch einem Transformer.
+- Probieren Sie verschiedene Hyperparameter aus und schauen Sie, wie sich damit die Lerndynamik und das Ergebnis verändern.
+- Probieren Sie andere Sprachen oder UD-Baumbanken aus.
+- Trainieren Sie die Parameter von XLM-RoBERTa beim Training mit; aktuell werden diese am Ende der `__init__`-Funktion eingefroren, um das Training schneller zu machen.
+
+Viel Spaß!
+
