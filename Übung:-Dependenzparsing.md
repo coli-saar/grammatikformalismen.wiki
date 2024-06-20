@@ -47,7 +47,14 @@ Auf jedes Token wird ein trainierbares [MLP](https://en.wikipedia.org/wiki/Multi
 
 Das einfache Modell kommt auf einen UAS von ca. 84, was nicht ganz schlecht ist, aber Sie können ihn verbessern. Dazu ersetzen Sie meine Klasse `MlpParsingModel` durch Ihre eigene Klasse und verwenden diese in `main.py`. Implementieren Sie in Ihrer Klasse das Kantenscoring-Modell von Dozat & Manning; [Dozats Kommentare zu den Gutachten](https://openreview.net/forum?id=Hk95PK9le&noteId=H1ktB1bXg) zum Paper enthalten nützliche Klärungen.
 
+Im wesentlichen funktioniert das Modell wie folgt:
+
+- Extrahieren Sie aus den XLM-RoBERTa-Embeddings jedes Tokens Vektoren `H_head` und `H_dep` mithilfe eines MLPs. Die Outputdimension $d$ des MLP können Sie sich überlegen; der Artikel von D&M dokumentiert, welche Dimensionen dort verwendet wurden. Sie brauchen separate MLPs für die Kopf- und Dep-Repräsentation.
+- Berechnen Sie für jedes Paar eines potenziellen Vaters $i$ und eines potenziellen Kindes $j$ einen Score für die Kante: `H_head[i].T * U1 * H_dep[j] + H_head[i].T * u2`. U1 ist eine $d \times d$-Matrix, und u2 ist ein $d$-dimensionaler Vektor; ihre Einträge sind lernbare Parameter des Modells. Stellen Sie sicher, dass `H_head` und `H_dep` die richtigen Formen haben, damit die [Matrixmultiplikationen](https://pytorch.org/docs/stable/generated/torch.matmul.html) alle funktionieren; am Ende sollte pro Paar $i,j$ eine einzelne Zahl als Score herauskommen.
+
 Achten Sie darauf, dass die `forward`-Methode Ihrer Klasse zwei Tensoren als Eingabe nimmt, nämlich `x` von der Form (bs, seqlen) und `attention_mask` von der Form (bs, seqlen). Beide Eingaben werden von meinen obfuskierten train-Skript aus den Trainings- bzw. Development-Daten erzeugt. Ihre Methode muss einen Tensor von der Form (bs, seqlen, seqlen) zurückgeben, der die paarweisen Scores enthält. Die Assertions über die Tensor-Shapes aus meinem Beispielcode werden Ihnen helfen, Probleme mit Shapes frühzeitig zu erkennen und zuzuordnen.
+
+Wenn Sie für die Parameter `U1` und `u2` die [Parameter](https://pytorch.org/docs/stable/generated/torch.nn.parameter.Parameter.html)-Klasse von Pytorch verwenden, müssen Sie darauf achten, dass Parameter-Objekte von Pytorch nicht automatisch initialisiert werden. In der Praxis verwendet man [uniform\_](https://pytorch.org/docs/stable/nn.init.html#torch.nn.init.uniform_) oder [xavier\_uniform\_](https://pytorch.org/docs/stable/nn.init.html#torch.nn.init.xavier_uniform_); siehe auch [diese Forumsdiskussion](https://discuss.pytorch.org/t/how-are-layer-weights-and-biases-initialized-by-default/13073/4).
 
 Implementieren Sie das Modell von D&M zunächst für Batchsize 1. Sie müssen dafür die Batchsize in config.yml auf 1 setzen. Dies erlaubt Ihnen, sich auf die grundlegende Logik des Modells zu konzentrieren, ohne immer die Batch-Dimension mitdenken zu müssen.
 
