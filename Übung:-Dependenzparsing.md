@@ -4,7 +4,7 @@ In dieser Übung implementieren Sie einen graphbasierten neuronalen Dependenzpar
 
 Sie implementieren Ihren Parser in Python, mithilfe der [Pytorch](https://pytorch.org/)- und [Huggingface](https://huggingface.co/)-Bibliotheken. Den größten Teil des Codes habe ich schon für Sie geschrieben; Sie müssen jetzt noch ein vernünftiges Modell zum Bewerten der Kanten implementieren.
 
-Sie sollten damit rechnen, dass das Training Ihres Parsers ziemlich viel Zeit kostet. Wenn Sie keinen Zugang zu einem Computer mit einer schnellen Grafikkarte haben, können Sie auf einem Compute-Server der Fachrichtung oder auf [Google Colab](https://colab.research.google.com/) rechnen.
+Sie sollten damit rechnen, dass das Training Ihres Parsers ziemlich viel Zeit kostet. Wenn Sie keinen Zugang zu einem Computer mit einer schnellen Grafikkarte haben, können Sie auf einem Compute-Server der Fachrichtung oder auf [Google Colab](https://colab.research.google.com/) rechnen. Wenn Sie keinen Coli-Account für die Server haben, können Sie [hier einen beantragen](https://www.coli.uni-saarland.de/sg/).
 
 ### Installation
 
