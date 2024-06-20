@@ -29,16 +29,18 @@ Einige Anmerkungen dazu:
 
 ### Der vorimplementierte Parser
 
-Die vorimplementierte Version des Parsers lädt die [Universal-Dependencies](https://universaldependencies.org/)-Baumbank [en_ewt](https://universaldependencies.org/treebanks/en_ewt/index.html) von Huggingface herunter. Der Parser wird auf den Trainingsdaten trainiert und auf den Development-Daten evaluiert. Wenn Sie möchten, können Sie zusätzlich zu en_ewt auch andere UD-Baumbanken ausprobieren; Sie sollten sich aber auf Sprachen beschränken, die von [XLM-RoBERTa](https://arxiv.org/abs/1911.02116) unterstützt werden.
+Die vorimplementierte Version des Parsers lädt die [Universal-Dependencies](https://universaldependencies.org/)-Baumbank [en_ewt](https://universaldependencies.org/treebanks/en_ewt/index.html) von Huggingface herunter. Der Parser wird auf den Trainingsdaten trainiert und auf den Development-Daten evaluiert.
 
 Bei der Evaluation werden zwei Werte gemessen, die Sie auch in den Kurven auf W&B wiederfinden:
 
 - Die _root accuracy_ ist der Anteil der Knoten, für die das Parsingmodell dem richtigen Vaterknoten die höchste Wahrscheinlichkeit zugewiesen hat. An diesem Punkt hat der Parser noch nicht versucht, einen kompletten Baum zu berechnen; die Evaluation schaut sich für jeden Knoten nur die Scores für alle möglichen Väter an und überprüft, ob der richtige Vaterknoten den höchsten Score bekommen hat.
 - Für den _unlabeled attachment score (UAS)_ berechnet der Parser den Dependenzbaum mit dem höchsten Gewicht (wie in der Vorlesung diskutiert) und berechnet den Anteil aller Knoten, die den richtigen Vater bekommen haben. UAS wird typischerweise etwas höher sein als Root Accuracy, weil der Chu-Liu-Edmonds-Algorithmus Querbezüge zwischen den verschiedenen Vater-Entscheidungen herstellt.
 
-Das vorimplementierte Parsingmodell finden Sie in der Klasse `MlpParsingModel` in `simplemodel.py`. Es erhält als Input einen Tensor *x*, der für jedes Token in jedem Satz des aktuellen Batch einen Vektor enthält: nämlich ein kontextualisiertes Word-Embedding für das Token, das von XLM-RoBERTa berechnet wurde. Wenn _bs_ die Batchsize ist und _seqlen_ die maximale Länge eines Satzes im aktuellen Batch, dann hat *x* die Form (bs, seqlen, 768), da RoBERTa 768-dimensionale Vektoren als Embeddings ausgibt.
+Das vorimplementierte Parsingmodell finden Sie in der Klasse `MlpParsingModel` in `simplemodel.py`. Es erhält als Input einen Tensor *x*, der für jedes Token in jedem Satz des aktuellen Batch die Identität des Tokens enthält; alle möglichen Tokens im Eingabevokabular sind durchnumeriert, und der Tensor enthält jeweils diese Nummer.
 
-Das Modell wendet dann auf jedes Token ein [MLP](https://en.wikipedia.org/wiki/Multilayer_perceptron) an, das die RoBERTa-Embeddings auf die Dimension `mlp_dim` herunterprojiziert, die Sie als Parameter angeben können (Default 500). Schließlich werden die Projektionen von je zwei Tokens multipliziert und ergeben für jedes Tokenpaar einen numerischen Score. Diese letzte Multiplikation führt das Beispielprogramm effizient mit der Funktion [einsum](https://rockt.github.io/2018/04/30/einsum) durch. Das Modell gibt einen Tensor der Form (bs, seqlen, seqlen) zurück; der Eintrag `scores[b,i,k]` repräsentiert den Score der Kante von i nach k für den b-ten Satz im aktuellen Batch.
+Das Modell wendet dann [XLM-RoBERTa](https://arxiv.org/abs/1911.02116) auf die Eingabesätze an und berechnet einen Tensor der Form (bs, seqlen, 768). Dabei ist _bs_ die Batchsize ist und _seqlen_ die maximale Länge eines Satzes im aktuellen Batch; RoBERTa gibt 768-dimensionale Vektoren als Embeddings aus.
+
+Auf jedes Token wird ein trainierbares [MLP](https://en.wikipedia.org/wiki/Multilayer_perceptron) angewendet, das die RoBERTa-Embeddings auf die Dimension `mlp_dim` herunterprojiziert, die Sie als Parameter angeben können (Default 500). Schließlich werden die Projektionen von je zwei Tokens multipliziert und ergeben für jedes Tokenpaar einen numerischen Score. Diese letzte Multiplikation führt das Beispielprogramm effizient mit der Funktion [einsum](https://rockt.github.io/2018/04/30/einsum) durch. Das Modell gibt einen Tensor der Form (bs, seqlen, seqlen) zurück; der Eintrag `scores[b,i,k]` repräsentiert den Score der Kante von i nach k für den b-ten Satz im aktuellen Batch.
 
 
 ### Dozat & Manning für Batchsize 1
@@ -63,7 +65,7 @@ Wenn Sie noch etwas Zeit und Lust haben, können Sie das Modell noch verfeinern 
 
 - Komplexeres Modell für die Kantenscores, z.B. mit tieferen MLPs oder noch einem Transformer.
 - Probieren Sie verschiedene Hyperparameter aus und schauen Sie, wie sich damit die Lerndynamik und das Ergebnis verändern.
-- Probieren Sie andere Sprachen oder UD-Baumbanken aus.
+- Probieren Sie andere Sprachen oder UD-Baumbanken aus. Sie sollten sich aber auf Sprachen beschränken, die von [XLM-RoBERTa](https://arxiv.org/abs/1911.02116) unterstützt werden.
 - Trainieren Sie die Parameter von XLM-RoBERTa beim Training mit; aktuell werden diese am Ende der `__init__`-Funktion eingefroren, um das Training schneller zu machen.
 
 Viel Spaß!
