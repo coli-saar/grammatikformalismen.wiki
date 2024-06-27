@@ -6,7 +6,9 @@ Sie implementieren Ihren Parser in Python, mithilfe der [Pytorch](https://pytorc
 
 Sie sollten damit rechnen, dass das Training Ihres Parsers ziemlich viel Zeit kostet. Wenn Sie keinen Zugang zu einem Computer mit einer schnellen Grafikkarte haben, können Sie auf einem Compute-Server der Fachrichtung oder auf [Google Colab](https://colab.research.google.com/) rechnen. Wenn Sie keinen LST-Account für die Server haben, können Sie [hier einen beantragen](https://www.coli.uni-saarland.de/sg/).
 
-### Installation
+Geben Sie in jeder Teilaufgabe einen Screenshot der Lernkurve auf W&B ab.
+
+### Installation (20 Punkte)
 
 Mit den folgenden Schritten installieren Sie die nötige Software für die Übung:
 
@@ -17,7 +19,7 @@ Mit den folgenden Schritten installieren Sie die nötige Software für die Übun
 5. Legen Sie sich auf [Weights & Biases](https://wandb.ai/) einen kostenlosen Account an und [loggen Sie sich ein](https://docs.wandb.ai/quickstart) (`wandb login`).
 6. Kopieren Sie die Datei `config-example.yml` nach `config.yml`.
 
-Sie müssten dann mit `python main.py` das Training des Basis-Parsers starten können, ohne Fehlermeldungen zu bekommen.
+Starten Sie `python main.py`. Dies trainiert den Basis-Parser; es sollten keine Fehlermeldungen auftreten.
 
 Einige Anmerkungen dazu:
 
@@ -43,7 +45,7 @@ Das Modell wendet dann [XLM-RoBERTa](https://arxiv.org/abs/1911.02116) auf die E
 Auf jedes Token wird ein trainierbares [MLP](https://en.wikipedia.org/wiki/Multilayer_perceptron) angewendet, das die RoBERTa-Embeddings auf die Dimension `mlp_dim` herunterprojiziert, die Sie als Parameter angeben können (Default 500). Schließlich werden die Projektionen von je zwei Tokens multipliziert und ergeben für jedes Tokenpaar einen numerischen Score. Diese letzte Multiplikation führt das Beispielprogramm effizient mit der Funktion [einsum](https://rockt.github.io/2018/04/30/einsum) durch. Das Modell gibt einen Tensor der Form (bs, seqlen, seqlen) zurück; der Eintrag `scores[b,i,k]` repräsentiert den Score der Kante von i nach k für den b-ten Satz im aktuellen Batch.
 
 
-### Dozat & Manning für Batchsize 1
+### Dozat & Manning für Batchsize 1 (60 Punkte)
 
 Das einfache Modell kommt auf einen UAS von ca. 84, was nicht ganz schlecht ist, aber Sie können ihn verbessern. Dazu ersetzen Sie meine Klasse `MlpParsingModel` durch Ihre eigene Klasse und verwenden diese in `main.py`. Implementieren Sie in Ihrer Klasse das Kantenscoring-Modell von Dozat & Manning; [Dozats Kommentare zu den Gutachten](https://openreview.net/forum?id=Hk95PK9le&noteId=H1ktB1bXg) zum Paper enthalten nützliche Klärungen.
 
@@ -59,7 +61,7 @@ Wenn Sie für die Parameter `U1` und `u2` die [Parameter](https://pytorch.org/do
 Implementieren Sie das Modell von D&M zunächst für Batchsize 1. Sie müssen dafür die Batchsize in config.yml auf 1 setzen. Dies erlaubt Ihnen, sich auf die grundlegende Logik des Modells zu konzentrieren, ohne immer die Batch-Dimension mitdenken zu müssen.
 
 
-### Dozat & Manning für höhere Batchsizes
+### Dozat & Manning für höhere Batchsizes (20 Punkte)
 
 Sie werden sehen, dass Ihr Programm zwar funktioniert, aber sehr langsam lernt. Erweitern Sie es daher auf höhere Batchsizes. Aus Effizienzgründen lohnt es sich, wenn Sie die Matrixmultiplikationen für alle Elemente im Batch gleichzeitig durchführen. Sie können dafür die Funktionen matmul und [einsum](https://rockt.github.io/2018/04/30/einsum) genauer anschauen; ggf. brauchen Sie hier und da [transpose](https://pytorch.org/docs/stable/generated/torch.transpose.html) oder [view](https://pytorch.org/docs/stable/generated/torch.Tensor.view.html).
 
