@@ -12,7 +12,7 @@ früheren Tutor:innen dieser Vorlesung.
 
 
 
-### Installation von OpenCCG
+### Installation von OpenCCG (20 Punkte)
 
 
 Installieren Sie den [OpenCCG-Parser](https://github.com/OpenCCG/openccg). 
@@ -30,7 +30,7 @@ Warum ist es korrekt, dass die Grammatik
 mehrere Ableitungen für "the teachers buy a book" zulässt?
 
 
-### Grammatikfragment
+### Grammatikfragment (50 Punkte)
 
 Schreiben Sie eine OpenCCG-Grammatik für einfache deutsche Verbletzt- und
 Relativsätze. Ihre Grammatik soll die folgenden Ausdrücke korrekt
@@ -79,7 +79,7 @@ also z.B. `word der: SubRel { ... }` und
 `word`-Blockes definiert werden, dürfen die gleichen sein.
 
 
-### Nicht kontextfreie Sprachen
+### Nicht kontextfreie Sprachen (30 Punkte)
 
 In dieser Aufgabe schreiben Sie eine OpenCCG-Grammatik für eine
 nicht-kontextfreie Sprache. Versuchen Sie dafür zunächst, eine
