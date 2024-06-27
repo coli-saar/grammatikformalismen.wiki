@@ -4,7 +4,7 @@ Verwenden Sie in dieser Übung Alto, um mit RTG- und RDG-Grammatiken zu
 arbeiten. Details finden Sie im Alto-Wiki: [RTG](https://github.com/coli-saar/alto/wiki/TreeAutomata) / [RDG](https://github.com/coli-saar/alto/wiki/RDG).
 
 
-### Reguläre Baumsprachen
+### Reguläre Baumsprachen (40 Punkte)
 
 Betrachten Sie die kontextfreie Grammatik $G_1$ mit den folgenden
 fünf Produktionsregeln und dem Startsymbol $A$:
@@ -41,7 +41,7 @@ $$A \rightarrow A ~ A ~ | ~ A ~ B ~ | ~ B ~ A ~ | ~ B ~ B
    aus Paaren von Regeln in $G_2$ und $G_3$ bauen.
 
 
-### CCG und RDG
+### CCG und RDG (30 Punkte)
 
 Betrachten Sie die CCG-Grammatik $G_5$, bestehend aus den
 Regeln $>$, $<$, ${>}\mathbf{B}$, ${<}\mathbf{B}$ und
@@ -85,7 +85,7 @@ $$
    jede TAG als RDG dargestellt werden kann?
 
 
-### TAG und RDG
+### TAG und RDG (30 Punkte)
 
 Geben Sie eine RDG-Grammatik an, die zu Ihrer schweizerdeutschen
 TAG-Grammatik aus der 1. Übung äquivalent bezüglich der Übersetzung
