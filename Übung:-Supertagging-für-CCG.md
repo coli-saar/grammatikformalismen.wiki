@@ -3,7 +3,9 @@
 
 In dieser Übung werden Sie einen CCG-Parser auf der Grundlage von Supertagging entwickeln. Ihre Aufgabe ist die Implementierung des neuronalen Supertagging-Modells; den Rest wird in Code erledigt, den ich für Sie schon geschrieben habe.
 
-Das Gesamtsystem besteht aus zwei Teilen: dem [Supertagger](https://github.com/coli-saar/ccg-supertagger) und dem [Parser](https://github.com/coli-saar/ccg-parser). Die Aufgabe des Supertaggers ist es, für jedes Wort im Satz die k besten Supertags vorherzusagen und ihnen Scores zuzuweisen. Der Parser konstruiert dann aus den vorhergesagten Supertags die tatsächlichen CCG-Ableitungsbäume.
+Das Gesamtsystem besteht aus zwei Teilen: dem [Supertagger](https://github.com/coli-saar/ccg-supertagger) und dem [Parser](https://github.com/coli-saar/ccg-parser). Die Aufgabe des Supertaggers ist es, für jedes Wort im Satz die k besten Supertags vorherzusagen und ihnen Scores zuzuweisen.
+Die Ergebnisse speichert er in einer JSON-Datei.
+ Der Parser konstruiert dann aus den vorhergesagten Supertags die tatsächlichen CCG-Ableitungsbäume.
 
 ### Parser ausprobieren (10 Punkte)
 
@@ -15,9 +17,9 @@ Folgen Sie den Anleitungen im [Parser-README](https://github.com/coli-saar/ccg-p
 
 Laden Sie den Code für den Supertagger aus dem [Supertagger-Repository](https://github.com/coli-saar/ccg-supertagger) herunter. Sie brauchen außerdem eine Kopie der [CCGbank](https://groups.inf.ed.ac.uk/ccg/ccgbank.html), einer nach CCG konvertierten Version der Penn Treebank. Sie erhalten sie am einfachsten, indem Sie die Datei `/project/corpora/CCGBank/LDC2005T13.tgz` von einem Coli-Server herunterladen (z.B. `login`).
 
-Kopieren Sie `example-config.yml` in eine Datei `config.yml` und editieren Sie diese Datei geeignet. Sie können zum Ausprobieren gerne die Trainingsdaten erstmal auf ein paar wenige Dateien einschränken. Für eine vollständige Lösung sollten Sie den Tagger dann aber auf den vollständigen Trainingsdaten trainieren. Sie brauchen dafür evtl. einen Coli-Computeserver oder Colab; ich habe auf tony-1 zum Training etwas eine halbe Stunde gebraucht.
+Kopieren Sie `example-config.yml` in eine Datei `config.yml` und editieren Sie diese Datei geeignet. Sie können zum Ausprobieren gerne die Trainingsdaten erstmal auf ein paar wenige Dateien einschränken. Für eine vollständige Lösung sollten Sie den Tagger dann aber auf den vollständigen Trainingsdaten trainieren. Sie brauchen dafür evtl. einen Coli-Computeserver oder Colab; ich habe auf tony-1 zum Training etwa eine halbe Stunde gebraucht.
 
-Trainieren Sie dann den Tagger (`python train.py`) und geben Sie einen Screenshot einer fertig trainierten Lernkurve auf W&B ab. Es sollte eine Tagging-Accuracy von etwas über 90% herauskommen.
+Trainieren Sie dann den Tagger (`python train.py`) und geben Sie einen Screenshot einer fertig trainierten Lernkurve auf W&B ab. Es sollte eine Tagging-Accuracy auf dem Dev-Set (Section 22) von etwas über 90% herauskommen.
 
 ### Parsing (20 Punkte)
 
@@ -41,7 +43,7 @@ Suchen Sie sich einen Satz mit mindestens zehn Wörtern aus, den der Parser pars
 
 ### Besseres Supertagging (30 Punkte)
 
-Die Coverage des Parsers ist mit etwa 83% bei N = 2 nicht besonders hoch. Sie wird sich verbessern, wenn der Supertagger akkurat ist: dann bekommen die richtigen Supertags (die in den Gold-CCG-Ableitungen verwendet werden) die höchsten Scores.
+Die Coverage des Parsers ist mit etwa 83% bei N = 2 nicht besonders hoch. Sie wird sich verbessern, wenn der Supertagger akkurater wird: dann bekommen die richtigen Supertags (die in den Gold-CCG-Ableitungen verwendet werden) die höchsten Scores.
 
 Erweitern Sie das neuronale Modell (Klasse `TaggingModel` in `model.py`), um den Supertagger akkurater zu bekommen. Sie können Ihrer Kreativität freien Lauf lassen; zum Beispiel können Sie ein tieferes MLP verwenden, einen zusätzlichen Transformer auf die Sequenz der RoBERTa-Encodings anwenden, beim Training die RoBERTa-Gewichte mit trainieren usw.
 
