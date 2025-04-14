@@ -52,7 +52,7 @@ z.B. den Satz "John likes every book" nicht parsen.
 ### Schweizerdeutsch (30 Punkte)
 
 Schreiben Sie eine TAG-Grammatik für die schweizerdeutschen
-Beispielsätze aus Shieber (1985). Ihre Grammatik soll die folgenden
+Beispielsätze aus [Shieber (1985)](https://www.jstor.org/stable/25001210?seq=1). Ihre Grammatik soll die folgenden
 Vorhersagen korrekt machen (die Sternchen bedeuten "dieser Satz ist ungrammatisch"):
 
 mer em hans es huus hälfed aastriiche  
