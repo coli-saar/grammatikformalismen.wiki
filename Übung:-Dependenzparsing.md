@@ -80,3 +80,21 @@ Wenn Sie noch etwas Zeit und Lust haben, können Sie das Modell noch verfeinern 
 
 Viel Spaß!
 
+
+### Hinweis für Google Colab
+
+Wenn Sie die Übung in Google Colab benutzen, kann es passieren, dass die folgende Fehlermeldung angezeigt wird:
+
+```
+ValueError: BuilderConfig UniversaldependenciesConfig(name='en_ewt', version=2.7.0, data_dir=None, data_files=None, description='A Gold Standard Universal Dependencies Corpus for English, built over the source material of the English Web Treebank LDC2012T13 (https://catalog.ldc.upenn.edu/LDC2012T13).') doesn't have a 'trust_remote_code' key.
+raise ValueError(f"BuilderConfig {builder_config} doesn't have a '{key}' key.")
+```
+
+Versuchen Sie in diesem Fall, die korrekten Versionen der nötigen Bibliotheken dem Befehl
+
+```
+!pip install --force-reinstall -r requirements.txt
+```
+
+zu installieren (statt `!pip install -r requirements.txt`). Sie müssen danach Colab neu starten.
+
