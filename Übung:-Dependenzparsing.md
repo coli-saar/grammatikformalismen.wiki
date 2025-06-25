@@ -98,3 +98,5 @@ Versuchen Sie in diesem Fall, die korrekten Versionen der nötigen Bibliotheken 
 
 zu installieren (statt `!pip install -r requirements.txt`). Sie müssen danach Colab neu starten.
 
+(Vielen Dank an Tianchi Gu für den Hinweis!)
+
