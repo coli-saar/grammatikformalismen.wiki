@@ -9,7 +9,7 @@ Die Ergebnisse speichert er in einer JSON-Datei.
 
 ### Parser ausprobieren (10 Punkte)
 
-Laden Sie zunächst die aktuelle Release des Parsers von [dieser Webseite](https://github.com/coli-saar/ccg-parser/releases) herunter. Sie müssen außerdem [Java installieren](https://www.oracle.com/de/java/technologies/downloads/), wenn Sie das nicht schon für eine frühere Übung gemacht haben. Sie brauchen mindestens Java 13 - Sie können aber gerne auch eine aktuelle Version verwenden.
+Laden Sie zunächst die aktuelle Release des Parsers von [dieser Webseite](https://github.com/coli-saar/ccg-parser/releases) herunter (Datei "ccg-parser-<version>.jar"). Sie müssen außerdem [Java installieren](https://www.oracle.com/de/java/technologies/downloads/), wenn Sie das nicht schon für eine frühere Übung gemacht haben. Sie brauchen mindestens Java 13 - Sie können aber gerne auch eine aktuelle Version verwenden.
 
 Folgen Sie den Anleitungen im [Parser-README](https://github.com/coli-saar/ccg-parser), um aus den Supertags in der Demo-Datei [supertags.json](https://github.com/coli-saar/ccg-parser/blob/main/supertags.json) einen CCG-Ableitungsbaum zu erzeugen. Beachten Sie, dass Sie ein optionales Argument `<output-directory>` angeben können. Wenn Sie das machen, werden die CCG-Bäume in diesem Verzeichnis als menschenlesbare Bilddateien gespeichert. Geben Sie ein Bild des Baums ab, der für die Demo-Datei erzeugt wird.
 
