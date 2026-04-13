@@ -75,4 +75,13 @@ nächsten Verb-Baumes das neue Objekt und Verb zwischen die bisherigen
 Objekte und Verben einsortiert werden müssen und an welcher Stelle Sie
 dann einen Knoten für die folgende Adjunktion anbieten müssen.
 
+Die folgende Tabelle von schweizerdeutschen Verben könnte
+hilfreich sein:
+
+| Infinitiv | Finit | Hochdeutsch |
+|-|-|-|
+| hälfe | hälfed | helfen |
+| laa | lönd | lassen |
+| aastriiche | -- | anstreichen |
+
 
