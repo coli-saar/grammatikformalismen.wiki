@@ -26,7 +26,7 @@ z.B. den Satz "John likes every book" nicht parsen.
    aufgebaut sind. Ihre Grammatik soll intransitive, transitive und
    ditransitive Verben enthalten und sicherstellen, dass zwischen Verb,
    Substantiv und Adjektiven passende Kongruenz herrscht. Sie können
-   sich auf Sätze in kanonischer Worstellung im Präsens mit (zunächst) definiten Nominalphrasen im
+   sich auf Sätze in kanonischer Wortstellung im Präsens mit (zunächst) definiten Nominalphrasen im
    Singular beschränken. 
   
    Einige Beispielsätze:
