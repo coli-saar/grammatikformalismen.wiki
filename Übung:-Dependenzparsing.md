@@ -4,9 +4,9 @@ In dieser Übung implementieren Sie einen graphbasierten neuronalen Dependenzpar
 
 Sie implementieren Ihren Parser in Python, mithilfe der [Pytorch](https://pytorch.org/)- und [Huggingface](https://huggingface.co/)-Bibliotheken. Den größten Teil des Codes habe ich schon für Sie geschrieben; Sie müssen jetzt noch ein vernünftiges Modell zum Bewerten der Kanten implementieren.
 
-Sie sollten damit rechnen, dass das Training Ihres Parsers ziemlich viel Zeit kostet. Wenn Sie keinen Zugang zu einem Computer mit einer schnellen Grafikkarte haben, können Sie auf einem Compute-Server der Fachrichtung oder auf [Google Colab](https://colab.research.google.com/) rechnen. Wenn Sie keinen LST-Account für die Server haben, können Sie per Mail an help@lst.uni-saarland.de einen beantragen.
+Sie sollten damit rechnen, dass das Training Ihres Parsers ziemlich viel Zeit kostet. Wenn Sie keinen Zugang zu einem Computer mit einer schnellen Grafikkarte haben, können Sie auf einem Compute-Server der Fachrichtung oder auf [Google Colab](https://colab.research.google.com/) rechnen. Wenn Sie keinen LST-Account für die Server haben, können Sie per Mail an die Systemgruppe (help@lst) einen beantragen.
 
-Geben Sie in jeder Teilaufgabe einen Screenshot der Lernkurve auf W&B ab.
+Geben Sie in jeder Teilaufgabe einen Screenshot der Lernkurve auf Weights & Biases ab.
 
 ### Installation (20 Punkte)
 
